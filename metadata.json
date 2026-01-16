@@ -1,0 +1,7 @@
+{
+  "name": "Dottie Darling’s Sanctuary",
+  "description": "A high-end, cinematic experience showcasing the diverse animal categories of Dottie Darling’s Sanctuary, featuring atmospheric shaders and immersive layouts.",
+  "requestFramePermissions": [
+    "geolocation"
+  ]
+}

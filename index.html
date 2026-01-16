@@ -1,0 +1,138 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dottie Darling’s Sanctuary</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --obsidian: #020202;
+        --cream: #F5F5DC;
+      }
+      html {
+        scroll-behavior: smooth;
+        background-color: var(--obsidian);
+      }
+      body {
+        background-color: var(--obsidian);
+        color: var(--cream);
+        font-family: 'Inter', sans-serif;
+        margin: 0;
+        min-height: 100vh;
+        width: 100%;
+        overflow-x: hidden;
+      }
+      h1, h2, h3, h4, .font-serif {
+        font-family: 'Playfair Display', serif;
+      }
+      .atmospheric-filter {
+        filter: url(#environmental-motion);
+      }
+      /* Hide scrollbar */
+      .no-scrollbar::-webkit-scrollbar { display: none; }
+      .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+      
+      .glass-morphism {
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .dock-pill {
+        background: rgba(255, 255, 255, 0.05);
+        backdrop-filter: blur(20px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      /* Rain Particle System */
+      .rain-container {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        pointer-events: none;
+        z-index: 5;
+      }
+      .rain-drop {
+        position: absolute;
+        width: 1px;
+        height: 80px;
+        background: linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0.4) 100%);
+        transform: rotate(15deg);
+        animation: fall linear infinite;
+      }
+      @keyframes fall {
+        to {
+          transform: translateY(100vh) rotate(15deg);
+        }
+      }
+
+      /* Hazardous Pulse */
+      @keyframes hazardous-pulse {
+        0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.4); }
+        70% { box-shadow: 0 0 0 20px rgba(220, 38, 38, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+      }
+      .hazardous-indicator {
+        animation: hazardous-pulse 2s infinite;
+      }
+
+      #root {
+        display: flex;
+        flex-direction: column;
+        min-height: 100vh;
+        width: 100%;
+      }
+
+      /* Image placeholders to prevent flicker */
+      img {
+        background-color: #1a1a1a;
+      }
+    </style>
+    <script type="importmap">
+{
+  "imports": {
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "react": "https://esm.sh/react@^19.2.3",
+    "framer-motion": "https://esm.sh/framer-motion@^12.26.2",
+    "@google/genai": "https://esm.sh/@google/genai@^1.37.0"
+  }
+}
+</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    
+    <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true">
+      <filter id="environmental-motion">
+        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" result="noise">
+          <animate attributeName="baseFrequency" dur="15s" values="0.04;0.055;0.04" repeatCount="indefinite" />
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" />
+      </filter>
+      <filter id="fur-breeze">
+        <feTurbulence type="fractalNoise" baseFrequency="0.25" numOctaves="3" result="noise">
+          <animate attributeName="baseFrequency" dur="5s" values="0.25;0.28;0.25" repeatCount="indefinite" />
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="3" />
+      </filter>
+      <filter id="water-ripple">
+        <feTurbulence type="fractalNoise" baseFrequency="0.015" numOctaves="2" result="noise">
+          <animate attributeName="baseFrequency" dur="10s" values="0.015;0.02;0.015" repeatCount="indefinite" />
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="25" />
+      </filter>
+      <filter id="intense-ripple">
+        <feTurbulence type="fractalNoise" baseFrequency="0.08" numOctaves="3" result="noise">
+          <animate attributeName="baseFrequency" dur="2s" values="0.08;0.12;0.08" repeatCount="indefinite" />
+        </feTurbulence>
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="15" />
+      </filter>
+    </svg>
+  </body>
+</html>
